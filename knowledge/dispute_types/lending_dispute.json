@@ -1,0 +1,43 @@
+{
+  "dispute_type": "LENDING_DISPUTE",
+  "display_name": "Personal Loan / Lending Dispute",
+  "description": "Money lent between friends, family, or acquaintances with expectation of repayment",
+  "key_questions": [
+    "Was there a clear agreement that the money was a loan (not a gift)?",
+    "What were the agreed repayment terms — amount, date, installments?",
+    "Is there written evidence of the loan (text, email, note)?",
+    "Did the borrower acknowledge the debt at any point after receiving funds?",
+    "Have any partial repayments been made?",
+    "Was a deadline for repayment specified or implied?",
+    "Did the lender make demands for repayment that went unanswered?",
+    "Is there a dispute about whether it was a loan or a gift?"
+  ],
+  "evidence_weighting": {
+    "written_loan_agreement": 0.95,
+    "signed_promissory_note": 0.98,
+    "bank_transfer_with_memo": 0.85,
+    "text_acknowledging_debt": 0.88,
+    "email_repayment_promise": 0.87,
+    "partial_repayment_record": 0.80,
+    "witness_statement": 0.60,
+    "verbal_acknowledgment_only": 0.30
+  },
+  "settlement_logic": {
+    "full_repayment_likely": "Lender has transfer proof + acknowledgment message",
+    "partial_repayment_likely": "Borrower disputes amount or claims partial gift",
+    "gift_claim_defense": "Borrower claims it was a gift — requires strong counter-evidence from lender",
+    "statute_of_limitations": "Most states: 3-6 years for written contracts, 2-3 years for oral",
+    "interest": "Unless agreed in writing, courts rarely award interest on informal loans"
+  },
+  "escalation_conditions": [
+    "Amount exceeds $5,000",
+    "Borrower claims the money was a gift and lender has no written evidence",
+    "Complex partial repayment history with disputed amounts",
+    "Loan between family members with emotional complexity"
+  ],
+  "default_assumptions": [
+    "Money transferred without clear gift language is presumed a loan",
+    "Acknowledgment of receiving money does not alone prove loan terms",
+    "Silence after repayment demand can be treated as implicit admission"
+  ]
+}

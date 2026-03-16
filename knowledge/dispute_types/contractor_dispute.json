@@ -1,0 +1,42 @@
+{
+  "dispute_type": "CONTRACTOR_DISPUTE",
+  "display_name": "Contractor / Home Improvement Dispute",
+  "description": "Disputes over home repairs, renovations, or services where work was substandard, incomplete, or overcharged",
+  "key_questions": [
+    "Was there a written contract specifying scope of work and price?",
+    "Was the work completed as agreed, or is it incomplete/substandard?",
+    "Did the client approve or pay for the work at any stage?",
+    "Is there photographic evidence of the work quality?",
+    "Were change orders documented and agreed upon?",
+    "Has another contractor assessed the work quality?",
+    "Was a deposit paid, and was it proportionate to the work?",
+    "Did the contractor have required licenses and insurance?"
+  ],
+  "evidence_weighting": {
+    "signed_contract_with_scope": 0.95,
+    "photos_of_completed_work": 0.80,
+    "second_contractor_assessment": 0.85,
+    "signed_change_orders": 0.90,
+    "payment_receipts": 0.85,
+    "permit_documentation": 0.75,
+    "text_approving_work": 0.70,
+    "verbal_contract_only": 0.25
+  },
+  "settlement_logic": {
+    "incomplete_work": "Claimant entitled to refund proportional to unfinished percentage",
+    "substandard_work": "Remediation cost from second contractor assessment is typical award",
+    "change_order_disputes": "Undocumented verbal change orders are difficult to enforce",
+    "contractor_abandonment": "If contractor abandons mid-project, deposit is typically refundable"
+  },
+  "escalation_conditions": [
+    "Work involves structural elements or safety concerns",
+    "Amount exceeds $5,000",
+    "Contractor claims client refused to pay after work was completed",
+    "Licensing or permit violations involved"
+  ],
+  "default_assumptions": [
+    "Client using the work product implies acceptance of at least partial completion",
+    "Verbal change orders are generally unenforceable without written confirmation",
+    "Contractors are held to professional standard of workmanship"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "dispute_type": "PROPERTY_DAMAGE",
+  "display_name": "Property Damage",
+  "description": "Damage caused to personal property — car, belongings, electronics, furniture, or home",
+  "key_questions": [
+    "What was damaged and what was its condition before the incident?",
+    "How did the damage occur — accident, negligence, or intentional?",
+    "Is there photographic evidence of the damage?",
+    "Is there evidence of the property's pre-damage condition or value?",
+    "Has the damage been professionally assessed or repaired?",
+    "Did the respondent admit fault or offer to pay?",
+    "Was the property insured? Was an insurance claim filed?",
+    "Is the claimed repair cost reasonable for the damage described?"
+  ],
+  "evidence_weighting": {
+    "before_and_after_photos": 0.92,
+    "repair_invoice_paid": 0.90,
+    "repair_estimate_from_shop": 0.82,
+    "admission_of_fault_message": 0.90,
+    "witness_statement": 0.65,
+    "insurance_claim_documentation": 0.75,
+    "purchase_receipt_for_value": 0.70,
+    "photo_of_damage_only": 0.60
+  },
+  "settlement_logic": {
+    "replacement_cost": "For newer items, replacement cost may be appropriate",
+    "depreciation": "Older items should factor in depreciation — courts rarely award full replacement for used items",
+    "comparative_negligence": "If claimant contributed to the damage, award may be reduced",
+    "repair_vs_replace": "If repair cost exceeds item value, replacement value is the cap"
+  },
+  "escalation_conditions": [
+    "Damage exceeds $3,000",
+    "Disputed facts about how damage occurred",
+    "Respondent denies being present or responsible",
+    "Insurance company involvement creates legal complexity"
+  ],
+  "default_assumptions": [
+    "Repair invoices from licensed shops are presumed accurate",
+    "Pre-damage condition claims require supporting evidence",
+    "Emotional value of property is not compensable in small claims"
+  ]
+}

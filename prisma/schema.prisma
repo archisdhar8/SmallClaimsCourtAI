@@ -1,0 +1,288 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// NOTE: SQLite does not support enums. All enum-like fields use String.
+// Allowed values are enforced in the application layer (Zod schemas).
+// Switching to Postgres later automatically enables proper enum columns.
+//
+// DisputeType values: MONEY_OWED | GOLF_WAGER | ROOMMATE_EXPENSE | FREELANCE_PAYMENT |
+//                     MARKETPLACE_TRANSACTION | LENDING_DISPUTE | PROPERTY_DAMAGE |
+//                     CONTRACTOR_DISPUTE | EVENT_VENDOR_DISPUTE | DEPOSIT_DISPUTE |
+//                     TICKET_RESALE_DISPUTE | PET_DISPUTE | INFORMAL_EMPLOYMENT |
+//                     SHARED_EXPENSE_DISPUTE | GENERAL_DISPUTE
+// CaseStatus values:  DRAFT | PENDING_RESPONDENT | ACTIVE | ANALYSIS_PENDING |
+//                     ANALYSIS_COMPLETE | SETTLED | UNRESOLVED | ESCALATED | CLOSED
+// PartyRole values:   CLAIMANT | RESPONDENT
+// EvidenceType values: IMAGE | SCREENSHOT | PDF | TEXT | OTHER
+// ProcessingStatus:   PENDING | PROCESSING | COMPLETE | FAILED
+// RunType values:     CLASSIFICATION | EVIDENCE_EXTRACTION | AUTHENTICITY_CHECK | DECISION_GENERATION
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  casesAsClaimant    Case[]
+  participations     CaseParticipation[]
+  evidenceUploaded   Evidence[]
+  auditLogs          AuditLog[]
+  evidenceChallenges EvidenceChallenge[] @relation("EvidenceChallengesByUser")
+  sentMessages       Message[]           @relation("SentMessages")
+  proposedOffers     NegotiationOffer[]  @relation("ProposedOffers")
+}
+
+model Case {
+  id                  String   @id @default(cuid())
+  title               String
+  disputeType         String   @default("GENERAL_DISPUTE")
+  status              String   @default("DRAFT")
+  amountInDispute     Float?
+  currency            String   @default("USD")
+  claimantId          String
+  respondentEmail     String?
+  respondentName      String?
+  inviteToken         String?  @unique
+  inviteExpiresAt     DateTime?
+  aiAnalysisEnabled   Boolean  @default(true)
+  confidenceThreshold Float    @default(0.75)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  claimant       User                   @relation(fields: [claimantId], references: [id])
+  participations CaseParticipation[]
+  claims         Claim[]
+  evidence       Evidence[]
+  analysisRuns   AIAnalysisRun[]
+  settlements    SettlementSuggestion[]
+  decisions      DecisionDraft[]
+  auditLogs      AuditLog[]
+  messages       Message[]
+  offers         NegotiationOffer[]
+  outcome        CaseOutcome?
+}
+
+model CaseParticipation {
+  id       String   @id @default(cuid())
+  caseId   String
+  userId   String
+  role     String   // CLAIMANT | RESPONDENT
+  joinedAt DateTime @default(now())
+
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id])
+
+  @@unique([caseId, userId])
+}
+
+// Structured narrative from each party — parallel fields enable clean AI comparison
+model Claim {
+  id              String   @id @default(cuid())
+  caseId          String
+  partyId         String
+  partyRole       String   // CLAIMANT | RESPONDENT
+  whatHappened    String
+  whenItHappened  String?
+  whatWasAgreed   String?
+  whatProofExists String?
+  requestedRemedy String?
+  desiredOutcome  String
+  submittedAt     DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@unique([caseId, partyRole])
+}
+
+model Evidence {
+  id               String   @id @default(cuid())
+  caseId           String
+  uploaderId       String
+  uploaderRole     String   // CLAIMANT | RESPONDENT
+  filename         String
+  originalName     String
+  fileType         String   // IMAGE | SCREENSHOT | PDF | TEXT | OTHER
+  mimeType         String
+  fileSize         Int
+  filePath         String
+  extractedText    String?
+  processingStatus String   @default("PENDING")
+  uploadedAt       DateTime @default(now())
+  processedAt      DateTime?
+  attestedAt        DateTime?   // when uploader declared evidence genuine
+  metadataFlags     String?     // JSON: { flags: string[], suspicionLevel: 'none'|'low'|'medium'|'high', raw: {} }
+  authenticityScore Float?      // 0.0–1.0 from Gemini vision check (null until analysis runs)
+  authenticityFlags String?     // JSON: string[] of specific Gemini concerns
+
+  case       Case              @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  uploader   User              @relation(fields: [uploaderId], references: [id])
+  facts      EvidenceFact[]
+  challenges EvidenceChallenge[]
+}
+
+// Structured facts extracted from a single evidence item by Gemini
+model EvidenceFact {
+  id                 String   @id @default(cuid())
+  evidenceId         String
+  caseId             String
+  statementText      String
+  detectedAmount     Float?
+  detectedDate       String?
+  detectedParties    String?  // JSON array: ["Alice", "Bob"]
+  admissionFlag      Boolean  @default(false)
+  paymentFlag        Boolean  @default(false)
+  agreementFlag      Boolean  @default(false)
+  repaymentClaimFlag Boolean  @default(false)
+  summary            String?
+  confidence         Float
+  supportsSide       String?  // CLAIMANT | RESPONDENT | null
+  createdAt          DateTime @default(now())
+
+  evidence Evidence @relation(fields: [evidenceId], references: [id], onDelete: Cascade)
+}
+
+// Party challenge: opposing party can flag specific evidence as potentially fabricated
+model EvidenceChallenge {
+  id           String   @id @default(cuid())
+  evidenceId   String
+  challengerId String
+  reason       String   // required explanation from challenger
+  createdAt    DateTime @default(now())
+
+  evidence   Evidence @relation(fields: [evidenceId], references: [id], onDelete: Cascade)
+  challenger User     @relation("EvidenceChallengesByUser", fields: [challengerId], references: [id])
+
+  @@unique([evidenceId, challengerId])
+}
+
+// Full audit trail for every Gemini API call
+model AIAnalysisRun {
+  id              String   @id @default(cuid())
+  caseId          String
+  runType         String   // CLASSIFICATION | EVIDENCE_EXTRACTION | DECISION_GENERATION
+  promptUsed      String
+  structuredInput String   // JSON
+  rawResponse     String?
+  parsedOutput    String?  // JSON
+  modelName       String
+  status          String   @default("PENDING")
+  errorMessage    String?
+  tokensUsed      Int?
+  createdAt       DateTime @default(now())
+  completedAt     DateTime?
+
+  case        Case                   @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  settlements SettlementSuggestion[]
+  decisions   DecisionDraft[]
+}
+
+model SettlementSuggestion {
+  id              String   @id @default(cuid())
+  caseId          String
+  analysisRunId   String
+  suggestedAmount Float?
+  suggestedTerms  String
+  reasoning       String
+  confidence      Float
+  createdAt       DateTime @default(now())
+
+  case        Case          @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  analysisRun AIAnalysisRun @relation(fields: [analysisRunId], references: [id])
+}
+
+model DecisionDraft {
+  id                 String   @id @default(cuid())
+  caseId             String
+  analysisRunId      String
+  neutralSummary     String
+  mainIssues         String   // JSON: string[]
+  claimantFacts      String   // JSON: string[]
+  respondentFacts    String   // JSON: string[]
+  uncontestedFacts   String   // JSON: string[]
+  contestedFacts     String   // JSON: string[]
+  evidenceAssessment String   // JSON object
+  recommendedOutcome String?
+  reasoning          String
+  confidenceScore    Float
+  needsHumanReview   Boolean  @default(false)
+  createdAt          DateTime @default(now())
+
+  case        Case          @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  analysisRun AIAnalysisRun @relation(fields: [analysisRunId], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  caseId    String?
+  userId    String?
+  action    String
+  details   String?  // JSON
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  case Case? @relation(fields: [caseId], references: [id])
+  user User? @relation(fields: [userId], references: [id])
+}
+
+// ─── In-app message thread ────────────────────────────────────────────────────
+// Messages between parties are timestamped, tamper-evident, and fed into the
+// AI decision as additional context (admissions, offers, agreements).
+
+model Message {
+  id        String   @id @default(cuid())
+  caseId    String
+  senderId  String
+  content   String
+  createdAt DateTime @default(now())
+
+  case   Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  sender User @relation("SentMessages", fields: [senderId], references: [id])
+}
+
+// ─── Negotiation offers ───────────────────────────────────────────────────────
+// Structured offer/counter-offer flow before AI analysis.
+// Status: PENDING | ACCEPTED | REJECTED | COUNTERED | WITHDRAWN | EXPIRED
+
+model NegotiationOffer {
+  id          String    @id @default(cuid())
+  caseId      String
+  proposerId  String
+  amount      Float?
+  terms       String
+  status      String    @default("PENDING")
+  expiresAt   DateTime?
+  createdAt   DateTime  @default(now())
+  respondedAt DateTime?
+
+  case     Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  proposer User @relation("ProposedOffers", fields: [proposerId], references: [id])
+}
+
+// ─── Case outcome tracker ─────────────────────────────────────────────────────
+// Created after AI analysis or accepted negotiation. Tracks whether the
+// agreed outcome was actually fulfilled.
+// paymentStatus: PENDING | PAID | OVERDUE | WAIVED
+
+model CaseOutcome {
+  id                 String    @id @default(cuid())
+  caseId             String    @unique
+  agreedAmount       Float?
+  paymentDueDate     DateTime?
+  paymentStatus      String    @default("PENDING")
+  paymentCompletedAt DateTime?
+  markedPaidBy       String?
+  notes              String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,67 @@
+{
+  "dispute_type": "GENERAL_DISPUTE",
+  "display_name": "General Personal Dispute",
+  "description": "A catch-all category for informal personal conflicts that do not fit neatly into a specific category. Applies general principles of fairness, documented agreement, and evidence-based reasoning.",
+  "key_questions": [
+    "What is the core claim — what does one party say the other did or failed to do?",
+    "Was there any agreement (verbal or written) about the obligations or expectations?",
+    "What concrete harm or loss did the claimant experience?",
+    "What evidence exists to support each party's version of events?",
+    "Has any attempt at direct resolution been made? What happened?",
+    "Is there a specific remedy being requested, or is this primarily about acknowledgment?"
+  ],
+  "required_evidence": [
+    "A clear narrative from each party describing events",
+    "Any written record of the relevant agreement or obligation"
+  ],
+  "optional_evidence": [
+    "Text/email/chat messages related to the dispute",
+    "Photos or video of relevant events or conditions",
+    "Witness statements",
+    "Receipts, contracts, or other documents",
+    "Timeline of events"
+  ],
+  "evidence_weighting": {
+    "written_agreement": 0.9,
+    "direct_messages": 0.75,
+    "photos_video": 0.8,
+    "witness_statement": 0.65,
+    "timeline": 0.6,
+    "other_documents": 0.7
+  },
+  "common_edge_cases": [
+    "No written agreement — disputed verbal arrangement",
+    "Dispute is primarily emotional rather than financial",
+    "Both parties bear some fault",
+    "The claimed harm is non-financial (reputation, relationship)",
+    "Evidence is entirely one-sided — other party has no documentation"
+  ],
+  "settlement_logic": {
+    "factors": [
+      "Which party's account is better supported by evidence",
+      "Whether any written agreement exists",
+      "Whether the claimed harm is documented",
+      "Whether both parties share some responsibility",
+      "Proportionality of the requested remedy to the harm"
+    ],
+    "typical_range": "Highly variable. Focus on documented facts and reasonable remedies.",
+    "notes": "For general disputes, emphasize what can be established vs. what is asserted. When evidence is weak, prioritize identifying the core unresolved question and suggest a mediated conversation."
+  },
+  "escalation_conditions": [
+    "Criminal conduct is alleged",
+    "Personal safety concerns are present",
+    "Amount in dispute exceeds $10,000",
+    "Legal rights (property, custody, employment) are involved"
+  ],
+  "decision_template": {
+    "findings_format": "Identify the core claim, assess the evidence on each side, determine what is established vs. disputed, and provide a proportionate recommendation based on the documented facts.",
+    "outcome_options": [
+      "Remedy ordered in favor of claimant — claim is supported",
+      "Partial remedy — both parties bear some responsibility",
+      "Claim not supported — insufficient evidence",
+      "Mutual resolution suggested — fault is shared",
+      "Human review recommended — dispute is too complex or evidence is conflicting"
+    ],
+    "confidence_notes": "General disputes often have lower confidence scores due to lack of structured evidence. Be explicit about what is documented vs. asserted."
+  }
+}

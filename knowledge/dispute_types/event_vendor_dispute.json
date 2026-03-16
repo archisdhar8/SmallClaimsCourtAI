@@ -1,0 +1,42 @@
+{
+  "dispute_type": "EVENT_VENDOR_DISPUTE",
+  "display_name": "Event Vendor Dispute",
+  "description": "Disputes with event vendors — photographers, DJs, caterers, florists, or venues who failed to deliver",
+  "key_questions": [
+    "Was there a written contract specifying services and deliverables?",
+    "Did the vendor show up and perform, or did they no-show?",
+    "What specifically was not delivered as promised?",
+    "Was a deposit paid? What were the cancellation/refund terms?",
+    "Were there any communications documenting vendor failures on the day?",
+    "Did the vendor offer any remedy or refund after the failure?",
+    "What is the documented financial harm (e.g., had to hire replacement)?",
+    "Was the contract cancellation by client or vendor?"
+  ],
+  "evidence_weighting": {
+    "signed_vendor_contract": 0.95,
+    "payment_receipts_for_deposits": 0.88,
+    "day_of_communications": 0.85,
+    "photos_or_video_from_event": 0.80,
+    "replacement_vendor_invoice": 0.82,
+    "witness_statements_from_guests": 0.60,
+    "social_media_posts": 0.45,
+    "verbal_contract_only": 0.20
+  },
+  "settlement_logic": {
+    "complete_no_show": "Full deposit refund plus documented replacement costs",
+    "partial_performance": "Proportional refund based on delivered vs contracted services",
+    "client_cancellation": "Refund governed by contract cancellation terms — typically sliding scale",
+    "force_majeure": "Vendor emergency may excuse performance but not necessarily deposit retention"
+  },
+  "escalation_conditions": [
+    "Amount exceeds $5,000",
+    "Vendor provided no services at all and refuses any refund",
+    "Disputed account of what was delivered",
+    "Contract terms are ambiguous about refund rights"
+  ],
+  "default_assumptions": [
+    "Non-refundable deposit clauses are generally enforceable for client cancellations",
+    "Vendor no-show voids non-refundable clauses in most jurisdictions",
+    "Replacement cost is capped at reasonable market rate for equivalent service"
+  ]
+}

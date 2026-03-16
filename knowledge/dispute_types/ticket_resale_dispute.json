@@ -1,0 +1,41 @@
+{
+  "dispute_type": "TICKET_RESALE_DISPUTE",
+  "display_name": "Ticket / Resale Dispute",
+  "description": "Disputes over resold tickets — fake tickets, cancelled events, misrepresented seats, or non-delivery",
+  "key_questions": [
+    "Were the tickets real and valid for the event?",
+    "Were the tickets delivered as promised?",
+    "Was the listing accurate about seat location, date, and event?",
+    "Was payment made before ticket delivery?",
+    "Was the sale through a platform (StubHub, etc.) or direct?",
+    "Did venue/event organizer confirm ticket invalidity?",
+    "Was the event cancelled or rescheduled?",
+    "Did the buyer attempt to use the ticket and was it rejected?"
+  ],
+  "evidence_weighting": {
+    "venue_rejection_confirmation": 0.95,
+    "original_purchase_receipt_seller": 0.88,
+    "payment_confirmation": 0.85,
+    "ticket_scan_failure_photo": 0.82,
+    "event_cancellation_notice": 0.90,
+    "listing_screenshot": 0.75,
+    "communication_about_delivery": 0.70,
+    "buyer_claim_without_evidence": 0.25
+  },
+  "settlement_logic": {
+    "fake_tickets": "Full refund plus any documented consequential costs (travel, accommodation)",
+    "non_delivery": "Full refund — seller cannot retain payment without delivering tickets",
+    "event_cancellation": "Full refund unless listing stated no-refund for cancellations",
+    "wrong_seats": "Partial refund proportional to difference in value"
+  },
+  "escalation_conditions": [
+    "Amount exceeds $2,000",
+    "Fraudulent intent apparent from evidence",
+    "Platform disputes that require platform-specific resolution"
+  ],
+  "default_assumptions": [
+    "Buyer must prove ticket was invalid — venue rejection screenshot is strongest proof",
+    "Seller bears burden of proving ticket delivery",
+    "Event cancellation entitles buyer to refund unless contract said otherwise"
+  ]
+}

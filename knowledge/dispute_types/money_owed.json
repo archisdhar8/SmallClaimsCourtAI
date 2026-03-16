@@ -1,0 +1,67 @@
+{
+  "dispute_type": "MONEY_OWED",
+  "display_name": "Money Owed / Loan Dispute",
+  "description": "One party claims they lent money or are owed payment and the other party has not repaid. Covers personal loans, IOUs, split bills, and informal debt.",
+  "key_questions": [
+    "Was money actually transferred or loaned? Is there proof (bank record, Venmo/CashApp, check)?",
+    "Was there a clear agreement to repay, or was it possibly a gift?",
+    "What specific amount is claimed to be owed?",
+    "Has any partial repayment been made? If so, what amount?",
+    "Did the debtor acknowledge the debt in any message, email, or document?",
+    "Was a repayment date or condition agreed upon?",
+    "Has the debtor provided any reason for non-payment?"
+  ],
+  "required_evidence": [
+    "Proof of money transfer (bank statement, Venmo/PayPal/CashApp screenshot, wire confirmation)",
+    "Any written or digital acknowledgment of the debt",
+    "Agreed repayment terms (text, email, note)"
+  ],
+  "optional_evidence": [
+    "Text/chat messages discussing the loan or repayment",
+    "Witness statements",
+    "Prior repayment history between the parties",
+    "Signed IOU or promissory note"
+  ],
+  "evidence_weighting": {
+    "bank_transfer_proof": 0.9,
+    "written_acknowledgment": 0.85,
+    "text_message_admission": 0.75,
+    "verbal_witness": 0.5,
+    "prior_repayments": 0.7,
+    "signed_note": 0.95
+  },
+  "common_edge_cases": [
+    "Money was given as a gift, not a loan — look for repayment language in messages",
+    "The amount claimed differs from what was actually transferred",
+    "Partial repayments were made but not credited",
+    "There was a condition on repayment (e.g., 'when I get paid') that may not have triggered",
+    "The loan was in exchange for services that were never delivered"
+  ],
+  "settlement_logic": {
+    "factors": [
+      "Strength of proof that money was transferred",
+      "Whether repayment agreement is documented",
+      "Whether the debtor acknowledged the debt",
+      "Whether any partial payments were made",
+      "Whether repayment was conditional"
+    ],
+    "typical_range": "50–100% of claimed amount depending on proof strength",
+    "notes": "If the transfer is documented but no repayment agreement exists, suggest a split or compromise. If both transfer and agreement are documented, lean toward full amount."
+  },
+  "escalation_conditions": [
+    "Amount exceeds $10,000",
+    "Evidence appears altered or fabricated",
+    "Criminal fraud allegations present",
+    "Party threatens legal action"
+  ],
+  "decision_template": {
+    "findings_format": "State whether the transfer is proven, whether the repayment obligation is proven, what amount is owed net of any payments, and the credibility of each party's account.",
+    "outcome_options": [
+      "Full repayment ordered",
+      "Partial amount due (factoring in disputed terms or partial payments)",
+      "No enforceable obligation found (likely gift)",
+      "Insufficient evidence — mediation recommended"
+    ],
+    "confidence_notes": "High confidence requires: (1) documented transfer, (2) written acknowledgment of debt. Moderate confidence if only one is present. Low if neither."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "dispute_type": "DEPOSIT_DISPUTE",
+  "display_name": "Security Deposit Dispute",
+  "description": "Disputes over rental security deposits — wrongful withholding, disputed deductions, or move-in/move-out damage claims",
+  "key_questions": [
+    "What is the full deposit amount and what was the rental term?",
+    "Was a move-in inspection conducted and documented?",
+    "Was a move-out inspection conducted?",
+    "What specific deductions is the landlord claiming?",
+    "Were itemized deductions provided within the legally required timeframe?",
+    "Is there photographic evidence of the property condition at move-in and move-out?",
+    "Were there pre-existing damages that are now being claimed?",
+    "Did the tenant provide proper notice before vacating?"
+  ],
+  "evidence_weighting": {
+    "move_in_checklist_signed": 0.95,
+    "move_out_checklist_signed": 0.92,
+    "before_after_photos": 0.90,
+    "itemized_deduction_list": 0.82,
+    "repair_invoices": 0.85,
+    "lease_agreement": 0.88,
+    "email_confirming_move_out": 0.75,
+    "photos_only_no_checklist": 0.55
+  },
+  "settlement_logic": {
+    "normal_wear_and_tear": "Not deductible — paint fading, carpet wear, minor scuffs are tenant's right",
+    "actual_damage": "Deductible with documentation — holes in walls, stained carpets, broken fixtures",
+    "late_itemization": "Many states require itemization within 14-30 days — late itemization may forfeit all deductions",
+    "cleaning_fees": "Only if property was left in worse condition than received (normal cleaning not deductible)"
+  },
+  "escalation_conditions": [
+    "Full deposit withheld with no itemization",
+    "Landlord making deductions for pre-existing damage",
+    "State law violations regarding deposit return timeline",
+    "Deposit exceeds one month's rent (may indicate rent control jurisdiction)"
+  ],
+  "default_assumptions": [
+    "Normal wear and tear cannot be deducted from security deposits",
+    "Landlord bears burden of proving damage beyond normal wear",
+    "Pre-existing damage shown in move-in photos cannot be charged to tenant"
+  ]
+}

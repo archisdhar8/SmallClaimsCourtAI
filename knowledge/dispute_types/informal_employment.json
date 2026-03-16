@@ -1,0 +1,42 @@
+{
+  "dispute_type": "INFORMAL_EMPLOYMENT",
+  "display_name": "Informal Employment / Unpaid Services",
+  "description": "Disputes over payment for informal services — babysitting, housecleaning, lawn care, tutoring, or other gig work without a formal employment relationship",
+  "key_questions": [
+    "What services were agreed upon and at what rate?",
+    "Were the services actually performed?",
+    "Is there evidence of the agreed rate (text, verbal, written)?",
+    "Was payment promised for a specific date and not delivered?",
+    "How many hours/sessions are being disputed?",
+    "Did the service provider track hours or have records?",
+    "Did the client express satisfaction at the time of service?",
+    "Were there any disputes about service quality that predate the payment refusal?"
+  ],
+  "evidence_weighting": {
+    "written_service_agreement": 0.92,
+    "text_confirming_rate": 0.85,
+    "hours_log_or_timesheets": 0.80,
+    "payment_for_prior_periods": 0.82,
+    "client_satisfaction_message": 0.78,
+    "witness_to_services": 0.60,
+    "calendar_records": 0.65,
+    "verbal_agreement_only": 0.25
+  },
+  "settlement_logic": {
+    "services_rendered": "Provider entitled to agreed rate for services delivered",
+    "quality_dispute": "Client must document quality complaints made at time of service — retroactive complaints are weak",
+    "rate_dispute": "If rate was not agreed in writing, reasonable market rate may be applied",
+    "partial_non_payment": "Evidence of payment for some periods strengthens claim for unpaid periods"
+  },
+  "escalation_conditions": [
+    "Amount exceeds $3,000",
+    "Employer claims services were never rendered",
+    "Labor law violations suspected (minimum wage, overtime)",
+    "Services involved care of vulnerable persons (children, elderly)"
+  ],
+  "default_assumptions": [
+    "Prior payment at a certain rate establishes that rate as the agreed amount",
+    "Service provider bears burden of proving services were rendered",
+    "Quality complaints raised only after payment refused are given less weight"
+  ]
+}

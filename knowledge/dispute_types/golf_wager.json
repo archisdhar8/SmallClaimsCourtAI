@@ -1,0 +1,69 @@
+{
+  "dispute_type": "GOLF_WAGER",
+  "display_name": "Golf Wager Dispute",
+  "description": "A dispute over the outcome or payment of a golf bet, match play wager, stroke play bet, side game, or Nassau. Covers claims that a wager existed, the result is contested, or payment was not made.",
+  "key_questions": [
+    "Was a wager explicitly agreed to before the round? What were the exact terms (format, amount, conditions)?",
+    "Is the claimed result objectively verifiable (scorecard, GPS app, witnesses)?",
+    "Did the losing party acknowledge the result at the end of the round?",
+    "Was any handicap arrangement agreed to, and was it applied correctly?",
+    "Were there any disputed holes, shots, or rulings during the round?",
+    "Has the loser made any payment? If partial, how much?",
+    "Were there any side conditions (e.g., press bets, automatic presses)?"
+  ],
+  "required_evidence": [
+    "Scorecard (physical or digital) showing the result",
+    "Any text or message confirming the wager terms before the round",
+    "Any post-round acknowledgment of the result or the debt"
+  ],
+  "optional_evidence": [
+    "GPS app round summary (Arccos, Grint, GolfLogix, etc.)",
+    "Witness statements from playing partners",
+    "Course receipt or tee time confirmation showing the round occurred",
+    "Payment records showing prior wager settlements between the same parties",
+    "Photo of scorecard or group score on course app"
+  ],
+  "evidence_weighting": {
+    "scorecard": 0.85,
+    "gps_app_record": 0.9,
+    "post_round_admission": 0.9,
+    "witness_statement": 0.7,
+    "pre_round_message": 0.8,
+    "tee_time_receipt": 0.5
+  },
+  "common_edge_cases": [
+    "The wager was verbal only — no written agreement exists",
+    "The losing party claims a hole was conceded that the winner disputes",
+    "Handicap was not agreed upon or was applied incorrectly",
+    "One party claims the terms were different from what the other understood",
+    "A side bet ('press') escalated the amount beyond what was originally agreed",
+    "Bad weather or injury caused the round to end early — disputed whether bet stands",
+    "One player claims the other cheated on a hole"
+  ],
+  "settlement_logic": {
+    "factors": [
+      "Whether the round actually occurred (corroborated by evidence)",
+      "Whether the wager terms are documented before the round",
+      "Whether the score differential is verified",
+      "Whether the losing party acknowledged the result",
+      "Clarity of handicap terms"
+    ],
+    "typical_range": "Full amount if result is verified and loser acknowledged. Partial or voided if result is genuinely contested with plausible dispute.",
+    "notes": "A post-round acknowledgment of loss carries very high weight. Verbal-only wagers with no corroboration are difficult to enforce. When a scorecard exists but result is disputed, focus on which specific holes are contested."
+  },
+  "escalation_conditions": [
+    "Allegations of cheating (sandbaggery, foot wedge, etc.) without corroboration",
+    "Amount exceeds $5,000",
+    "The same parties have a pattern of disputed wagers"
+  ],
+  "decision_template": {
+    "findings_format": "State whether the round occurred, whether the wager terms are established, whether the result is verified, and whether the losing party acknowledged the result. Then address each contested element (specific holes, handicap, side bets).",
+    "outcome_options": [
+      "Full wager amount owed — result verified and acknowledged",
+      "Partial amount — some disputed elements reduce total",
+      "Wager voided — insufficient evidence of agreed terms",
+      "Result contested — mediation or rematch suggested"
+    ],
+    "confidence_notes": "Highest confidence: scorecard + post-round admission. High confidence: GPS record + admission. Moderate: only one of these. Low: verbal-only with no corroboration."
+  }
+}

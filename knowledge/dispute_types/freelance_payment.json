@@ -1,0 +1,73 @@
+{
+  "dispute_type": "FREELANCE_PAYMENT",
+  "display_name": "Freelance / Independent Contractor Payment Dispute",
+  "description": "Disputes where a freelancer or independent contractor claims they completed work and were not paid (or were underpaid), or where a client claims work was not delivered as agreed.",
+  "key_questions": [
+    "Was there a written contract, statement of work, or agreed scope? What were the deliverables?",
+    "Was the agreed price or rate documented?",
+    "Has the work been delivered? Is there proof of delivery (email, file timestamp, live site, etc.)?",
+    "Did the client acknowledge receiving or using the deliverables?",
+    "Were there milestone payments agreed upon? Which were paid and which are disputed?",
+    "Did the client request revisions? Were those revisions completed?",
+    "Has the client raised any quality objection, and were those objections raised before or after the payment dispute began?"
+  ],
+  "required_evidence": [
+    "Contract, proposal, or agreed scope of work",
+    "Invoice(s) sent to the client",
+    "Proof of delivery (files, git commits, live URL, email with attachments, etc.)"
+  ],
+  "optional_evidence": [
+    "Client approval messages (email/Slack/text) acknowledging receipt",
+    "Payment history for prior milestones or invoices",
+    "Project management tool exports (Asana, Trello, GitHub, etc.)",
+    "Time-tracking records",
+    "Client feedback or revision requests showing engagement with the work"
+  ],
+  "evidence_weighting": {
+    "signed_contract": 0.95,
+    "invoice": 0.7,
+    "delivery_proof": 0.9,
+    "client_acknowledgment": 0.9,
+    "revision_history": 0.75,
+    "payment_history": 0.85,
+    "time_tracking": 0.7
+  },
+  "common_edge_cases": [
+    "Client claims work was substandard — look for quality objections raised before or after the dispute",
+    "No written contract — verbal agreement only",
+    "Scope creep: client added work beyond original scope, now disputes additional payment",
+    "Client claims they never received the deliverables",
+    "Freelancer delivered late and client claims breach",
+    "Deposit was paid but client cancelled mid-project — cancellation policy dispute",
+    "Kill fee: project cancelled by client, what is owed?"
+  ],
+  "settlement_logic": {
+    "factors": [
+      "Is the scope of work documented?",
+      "Is delivery proven?",
+      "Did the client acknowledge or use the work?",
+      "Were quality objections raised promptly and in good faith?",
+      "Has any partial payment been made?",
+      "Was there a cancellation clause?"
+    ],
+    "typical_range": "Full invoice if delivery is proven and client acknowledged. Partial if scope is disputed or work is partially complete. Deposit-only if project was cancelled early.",
+    "notes": "Client use of deliverables (e.g., publishing a website, using copy) is strong evidence of satisfactory delivery even without explicit approval."
+  },
+  "escalation_conditions": [
+    "Amount exceeds $10,000",
+    "Contract explicitly governs dispute resolution (e.g., binding arbitration clause)",
+    "Intellectual property rights are contested",
+    "Client refuses to return deliverables while disputing payment"
+  ],
+  "decision_template": {
+    "findings_format": "State whether work was contracted, whether it was delivered per scope, whether the client acknowledged delivery, whether quality objections were made, what amount is outstanding, and whether any conditions on payment remain unmet.",
+    "outcome_options": [
+      "Full invoice amount owed — delivery proven and acknowledged",
+      "Partial amount — scope partially delivered or partially disputed",
+      "Refund of deposit — work never started or substantially undelivered",
+      "Quality dispute — mediation recommended before any payment",
+      "Insufficient evidence — more documentation needed"
+    ],
+    "confidence_notes": "High confidence: signed contract + proof of delivery + client acknowledgment. Moderate: two of three. Low: verbal only or delivery unproven."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "dispute_type": "ROOMMATE_EXPENSE",
+  "display_name": "Roommate / Shared Expense Dispute",
+  "description": "Disputes between roommates or housemates over shared costs including rent, utilities, groceries, repairs, deposits, or shared subscriptions. Covers situations where one party believes the other owes money for shared living expenses.",
+  "key_questions": [
+    "What specific expenses are being disputed? Are they itemized?",
+    "Was there a written lease, roommate agreement, or any documented expense-sharing arrangement?",
+    "What split was agreed upon (50/50, proportional to income, by room size, etc.)?",
+    "Are there receipts, Venmo history, or bank records showing who paid what?",
+    "Was an app like Splitwise, Venmo, or similar used to track expenses?",
+    "Has the respondent acknowledged any of the disputed expenses?",
+    "What is the time period covered by the dispute?"
+  ],
+  "required_evidence": [
+    "Itemized list of disputed expenses with dates and amounts",
+    "Receipts or payment records for the expenses claimed",
+    "Any communication about expense-sharing expectations"
+  ],
+  "optional_evidence": [
+    "Splitwise or similar app export showing balances",
+    "Lease agreement or roommate agreement",
+    "Venmo/CashApp history showing past payments",
+    "Utility bills in either party's name",
+    "Text/chat messages discussing expenses"
+  ],
+  "evidence_weighting": {
+    "splitwise_export": 0.9,
+    "receipts": 0.85,
+    "bank_records": 0.9,
+    "roommate_agreement": 0.85,
+    "utility_bills": 0.8,
+    "text_messages": 0.7,
+    "lease": 0.75
+  },
+  "common_edge_cases": [
+    "No written split agreement — parties disagree on what was verbally agreed",
+    "One party claims the other agreed to cover more due to a larger room or more income",
+    "Utilities fluctuated widely and the split wasn't adjusted",
+    "One party moved out mid-month and disputes the full-month obligation",
+    "Security deposit dispute — who damaged what",
+    "Disagreement about whether certain purchases (e.g., furniture) were shared or personal",
+    "One party paid more than their share and seeks reimbursement; the other disputes the amount"
+  ],
+  "settlement_logic": {
+    "factors": [
+      "Whether expense records are documented",
+      "Whether agreed split is documented",
+      "Net balance over the dispute period",
+      "Any prior payments made toward the balance",
+      "Credibility of each party's expense records"
+    ],
+    "typical_range": "Varies widely based on documented balance. Suggest net amount owed based on documented expenses minus any acknowledged payments.",
+    "notes": "Prioritize apps like Splitwise as a clear record. If no app was used, compare receipts from both sides to build a net ledger. If split was never agreed, 50/50 is the default reasonable assumption for equally-shared expenses."
+  },
+  "escalation_conditions": [
+    "Damage to property is alleged",
+    "Total disputed amount exceeds $5,000",
+    "Lease violation is alleged",
+    "Landlord deposit is involved and contested"
+  ],
+  "decision_template": {
+    "findings_format": "List the disputed expense categories, document what was paid by each party, determine the agreed or reasonable split, calculate the net balance owed, and address any disputed line items.",
+    "outcome_options": [
+      "Specific net amount owed by respondent based on documented ledger",
+      "Specific net amount owed by claimant (if claimant miscounted)",
+      "Mutual writeoff — amounts roughly balance out",
+      "Insufficient documentation — suggest mediation and future use of expense-tracking app"
+    ],
+    "confidence_notes": "High confidence requires documented expense records and a clear agreed split. Moderate if one is present. Low if neither is documented."
+  }
+}

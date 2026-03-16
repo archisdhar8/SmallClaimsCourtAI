@@ -1,0 +1,42 @@
+{
+  "dispute_type": "PET_DISPUTE",
+  "display_name": "Pet-Related Dispute",
+  "description": "Disputes involving pets — veterinary bills from dog bites, damage caused by pets, lost or escaped animals, or pet sale disputes",
+  "key_questions": [
+    "What type of pet incident occurred — bite, damage, loss, or sale issue?",
+    "Is there veterinary documentation of injuries to a person or animal?",
+    "Was the pet known to have aggressive history (prior incidents)?",
+    "Was the injured party trespassing or provoking the animal?",
+    "What are the local leash laws and were they violated?",
+    "Was the pet properly contained or restrained?",
+    "Is there documentation of the animal's value in a sale dispute?",
+    "Were any health or vaccination records misrepresented in a sale?"
+  ],
+  "evidence_weighting": {
+    "veterinary_records_and_bills": 0.92,
+    "animal_control_report": 0.90,
+    "prior_bite_incident_record": 0.88,
+    "photo_of_injuries": 0.85,
+    "leash_law_violation_evidence": 0.80,
+    "medical_records_for_bite_victim": 0.90,
+    "purchase_agreement_for_pet_sale": 0.88,
+    "witness_statement": 0.65
+  },
+  "settlement_logic": {
+    "dog_bite": "Owner typically liable for medical costs; prior known aggression increases liability",
+    "pet_damage_to_property": "Owner liable for reasonable repair or replacement costs",
+    "escaped_pet_loss": "Liability depends on whether owner took reasonable precautions",
+    "pet_sale_misrepresentation": "Full or partial refund if health/breed was materially misrepresented"
+  },
+  "escalation_conditions": [
+    "Serious injury requiring significant medical care",
+    "Prior documented aggression — may involve criminal or civil liability",
+    "Pet death or serious harm",
+    "Amount exceeds $3,000"
+  ],
+  "default_assumptions": [
+    "Pet owners are strictly liable for bites in most states (one-bite rule varies)",
+    "Provocation by victim is a valid defense to bite liability",
+    "Veterinary bills are presumed reasonable if from licensed vet"
+  ]
+}

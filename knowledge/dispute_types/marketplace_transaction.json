@@ -1,0 +1,72 @@
+{
+  "dispute_type": "MARKETPLACE_TRANSACTION",
+  "display_name": "Marketplace / Private Sale Transaction Dispute",
+  "description": "Disputes arising from informal or peer-to-peer transactions — selling items on Facebook Marketplace, Craigslist, eBay, Depop, local buy/sell groups, or private sales. Covers non-delivery, misrepresentation, defective items, and refund disputes.",
+  "key_questions": [
+    "What was sold? What was the agreed price and condition?",
+    "Was payment made? How and when (Venmo, cash, PayPal, etc.)?",
+    "Was the item delivered or picked up? Is there proof?",
+    "Does the buyer claim the item was misrepresented (not as described)?",
+    "Was there an 'as-is' disclaimer or explicit condition disclosure?",
+    "Was a refund requested? Was it denied or ignored?",
+    "Are there listing screenshots showing what was advertised?"
+  ],
+  "required_evidence": [
+    "Original listing or advertisement (screenshot)",
+    "Payment confirmation (Venmo, PayPal, bank transfer, etc.)",
+    "Communication between buyer and seller about the item and transaction"
+  ],
+  "optional_evidence": [
+    "Photos of item condition before/after sale",
+    "Shipping or delivery confirmation",
+    "Listing description and any 'as-is' language",
+    "Photos or video of defect or damage claimed by buyer",
+    "Platform messages (if sold on Facebook, eBay, etc.)"
+  ],
+  "evidence_weighting": {
+    "listing_screenshot": 0.85,
+    "payment_proof": 0.9,
+    "delivery_confirmation": 0.9,
+    "photos_of_item": 0.8,
+    "messages_about_condition": 0.8,
+    "as_is_language": 0.85,
+    "platform_messages": 0.85
+  },
+  "common_edge_cases": [
+    "Item was delivered but buyer claims it was significantly not as described",
+    "Seller claims 'as-is' but buyer claims defect was deliberately concealed",
+    "Buyer picked up item in person and didn't inspect before paying",
+    "Item was shipped and damaged in transit — who bears responsibility?",
+    "Buyer changed their mind and wants a refund the seller didn't agree to",
+    "Seller sent item but buyer claims they never received it",
+    "The price was negotiated verbally and the agreed amount is disputed"
+  ],
+  "settlement_logic": {
+    "factors": [
+      "Whether the item's described condition matches what was delivered",
+      "Whether 'as-is' was clearly communicated",
+      "Whether payment is documented",
+      "Whether delivery is confirmed",
+      "Whether the defect/misrepresentation is evidenced by photos"
+    ],
+    "typical_range": "Full refund if item not delivered. Partial refund if materially misrepresented. No refund if as-is and buyer accepted in person.",
+    "notes": "In-person pickup with opportunity to inspect generally reduces buyer's misrepresentation claim. Shipped items with delivery confirmation shifts burden to buyer to prove non-delivery."
+  },
+  "escalation_conditions": [
+    "Amount exceeds $2,500",
+    "Fraud or deliberate misrepresentation alleged with supporting evidence",
+    "Vehicle or high-value asset involved",
+    "Seller is a repeat scammer (pattern of fraud evidence)"
+  ],
+  "decision_template": {
+    "findings_format": "Establish what was agreed (item, price, condition), whether payment was made, whether delivery occurred, and whether the item matches the description. Address any 'as-is' disclaimers and the buyer's opportunity to inspect.",
+    "outcome_options": [
+      "Full refund ordered — item not delivered or completely misrepresented",
+      "Partial refund — item partially matches description or partial damage",
+      "No refund — as-is sale, buyer had opportunity to inspect",
+      "Item return for full refund — if item is returnable",
+      "Insufficient evidence — more documentation needed"
+    ],
+    "confidence_notes": "High confidence requires clear listing, payment proof, and either delivery or delivery failure proof. Misrepresentation claims require photos comparing listing to actual condition."
+  }
+}

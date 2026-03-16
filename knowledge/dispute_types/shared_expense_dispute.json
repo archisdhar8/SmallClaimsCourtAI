@@ -1,0 +1,42 @@
+{
+  "dispute_type": "SHARED_EXPENSE_DISPUTE",
+  "display_name": "Shared Expense / Group Cost Dispute",
+  "description": "Disputes over shared costs — group trips, shared purchases, joint gifts, event costs, or any situation where parties agreed to split expenses",
+  "key_questions": [
+    "What was the total expense and what was each party's agreed share?",
+    "Was the split explicitly agreed upon or assumed?",
+    "Who paid upfront and is seeking reimbursement?",
+    "Have any partial reimbursements been made?",
+    "Is there a record of the agreement to split (text, email, app)?",
+    "Did the non-paying party benefit from the expense?",
+    "Was the split equal, proportional, or custom?",
+    "Were there any expenses one party claims they did not agree to?"
+  ],
+  "evidence_weighting": {
+    "splitwise_or_app_export": 0.90,
+    "text_agreeing_to_split": 0.85,
+    "receipts_with_both_parties": 0.82,
+    "venmo_paypal_history": 0.88,
+    "group_chat_discussing_costs": 0.80,
+    "booking_confirmation_names": 0.75,
+    "partial_payment_history": 0.82,
+    "verbal_agreement_only": 0.25
+  },
+  "settlement_logic": {
+    "equal_split_assumed": "Without a specific agreement, courts often assume equal split among beneficiaries",
+    "benefit_received": "Party who benefited from expense is generally liable for their share",
+    "disputed_items": "Items one party claims not to have agreed to require evidence of prior objection",
+    "currency_and_timing": "Exchange rate or timing differences in reimbursement are generally not compensable"
+  },
+  "escalation_conditions": [
+    "Amount exceeds $3,000",
+    "Multiple parties involved beyond the two in this dispute",
+    "Disputed whether an expense was agreed upon at all",
+    "International transactions with currency complexities"
+  ],
+  "default_assumptions": [
+    "Participating in a group trip or event implies agreement to reasonable shared costs",
+    "Prior payment of other shared costs establishes course of dealing",
+    "App records (Splitwise, Venmo) are treated as strong evidence of agreed amounts"
+  ]
+}
